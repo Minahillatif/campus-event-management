@@ -3,1015 +3,205 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>CampusConnect | University of Sahiwal</title>
-
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
-
-:root {
-    --gold: #d6ad55;
-    --black: #101010;
-    --dark: #181818;
-    --light: #f5f1e8;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: var(--black);
-    color: var(--light);
-    line-height: 1.6;
-}
-
-/* NAVIGATION */
-
-header {
-    background: #111;
-    padding: 18px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #393020;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
-
-.logo {
-    color: var(--gold);
-    font-size: 25px;
-    font-weight: bold;
-}
-
-nav {
-    display: flex;
-    gap: 25px;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-nav a:hover {
-    color: var(--gold);
-}
-
-.menu-btn {
-    display: none;
-    background: none;
-    border: none;
-    color: var(--gold);
-    font-size: 27px;
-    cursor: pointer;
-}
-
-/* HERO */
-
-.hero {
-    min-height: 570px;
-    display: flex;
-    align-items: center;
-    padding: 80px 8%;
-
-    background:
-    linear-gradient(90deg, #090909f2, #090909a1),
-    url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1600")
-    center/cover;
-}
-
-.hero-content {
-    max-width: 700px;
-}
-
-.hero small {
-    color: var(--gold);
-    letter-spacing: 4px;
-    font-weight: bold;
-}
-
-.hero h1 {
-    font-size: 55px;
-    line-height: 1.2;
-    margin: 20px 0;
-}
-
-.hero h1 span {
-    color: var(--gold);
-}
-
-.hero p {
-    color: #ddd;
-    font-size: 17px;
-    margin-bottom: 30px;
-}
-
-.btn {
-    display: inline-block;
-    background: var(--gold);
-    color: #111;
-    padding: 13px 25px;
-    border: none;
-    border-radius: 5px;
-    text-decoration: none;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.btn:hover {
-    background: white;
-    transform: translateY(-2px);
-}
-
-/* GENERAL SECTIONS */
-
-section {
-    padding: 85px 8%;
-}
-
-.section-heading {
-    text-align: center;
-    margin-bottom: 45px;
-}
-
-.section-heading h2 {
-    font-size: 36px;
-    color: var(--gold);
-}
-
-.section-heading p {
-    color: #aaa;
-    margin-top: 10px;
-}
-
-/* UNIVERSITY INFO */
-
-.university {
-    background: #191919;
-    text-align: center;
-}
-
-.university h2 {
-    color: var(--gold);
-    font-size: 30px;
-    margin-bottom: 15px;
-}
-
-.university p {
-    color: #ccc;
-    margin: 7px;
-}
-
-/* EVENTS */
-
-.events-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-}
-
-.event-card {
-    background: #1b1b1b;
-    border: 1px solid #393020;
-    border-radius: 10px;
-    overflow: hidden;
-    transition: 0.3s;
-}
-
-.event-card:hover {
-    transform: translateY(-7px);
-    border-color: var(--gold);
-}
-
-.event-card img {
-    width: 100%;
-    height: 205px;
-    object-fit: cover;
-}
-
-.event-info {
-    padding: 22px;
-}
-
-.tag {
-    color: var(--gold);
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 1px;
-}
-
-.event-info h3 {
-    font-size: 21px;
-    margin: 10px 0;
-}
-
-.event-info p {
-    color: #bbb;
-    font-size: 14px;
-    margin: 8px 0;
-}
-
-.event-info .btn {
-    margin-top: 13px;
-    width: 100%;
-}
-
-/* ABOUT */
-
-.about {
-    background: #191919;
-    text-align: center;
-}
-
-.about-content {
-    max-width: 800px;
-    margin: auto;
-}
-
-.about-content p {
-    color: #ccc;
-    font-size: 16px;
-    margin-top: 15px;
-}
-
-.creator {
-    margin-top: 35px;
-    border: 1px solid #66532d;
-    border-radius: 10px;
-    padding: 25px;
-    background: #202020;
-}
-
-.creator h3 {
-    color: var(--gold);
-    margin-bottom: 12px;
-}
-
-.creator p {
-    margin: 6px;
-}
-
-/* REGISTRATION */
-
-.register {
-    background: #101010;
-}
-
-.form-box {
-    max-width: 650px;
-    margin: auto;
-    background: #1c1c1c;
-    padding: 35px;
-    border: 1px solid #66532d;
-    border-radius: 12px;
-}
-
-.form-box h2 {
-    color: var(--gold);
-    text-align: center;
-    margin-bottom: 25px;
-}
-
-.form-group {
-    margin-bottom: 18px;
-}
-
-.form-group label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: bold;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-    width: 100%;
-    padding: 13px;
-    background: #292929;
-    color: white;
-    border: 1px solid #555;
-    border-radius: 5px;
-    outline: none;
-    font-size: 15px;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    border-color: var(--gold);
-}
-
-.form-group option {
-    background: #292929;
-}
-
-.form-box .btn {
-    width: 100%;
-    font-size: 16px;
-}
-
-#success {
-    display: none;
-    margin-top: 20px;
-    padding: 17px;
-    color: #a7f0b4;
-    background: #183522;
-    border: 1px solid #347d47;
-    border-radius: 7px;
-    text-align: center;
-}
-
-/* CONTACT */
-
-.contact {
-    background: #191919;
-    text-align: center;
-}
-
-.contact p {
-    color: #ccc;
-    margin: 12px;
-}
-
-.contact strong {
-    color: var(--gold);
-}
-
-/* FOOTER */
-
-footer {
-    background: #080808;
-    text-align: center;
-    padding: 30px 15px;
-    border-top: 1px solid #393020;
-}
-
-footer h3 {
-    color: var(--gold);
-    font-size: 23px;
-}
-
-footer p {
-    color: #aaa;
-    font-size: 13px;
-    margin-top: 8px;
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 950px) {
-    .events-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media(max-width: 650px) {
-
-    header {
-        padding: 15px 5%;
-    }
-
-    .menu-btn {
-        display: block;
-    }
-
-    nav {
-        display: none;
-        position: absolute;
-        top: 65px;
-        left: 0;
-        width: 100%;
-        background: #151515;
-        flex-direction: column;
-        padding: 25px;
-        text-align: center;
-        border-bottom: 1px solid var(--gold);
-    }
-
-    nav.active {
-        display: flex;
-    }
-
-    .hero {
-        min-height: 470px;
-        padding: 55px 7%;
-    }
-
-    .hero h1 {
-        font-size: 38px;
-    }
-
-    section {
-        padding: 60px 6%;
-    }
-
-    .section-heading h2 {
-        font-size: 29px;
-    }
-
-    .events-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .form-box {
-        padding: 22px;
-    }
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+:root{--gold:#d4af65;--black:#0b0b0b;--dark:#191919}
+body{font-family:Arial,sans-serif;background:var(--black);color:#fff;line-height:1.6}
+header{background:#111;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1000;border-bottom:1px solid #514329}
+.logo{font-size:26px;font-weight:bold;color:var(--gold)}
+nav{display:flex;gap:23px}
+nav a{text-decoration:none;color:#fff;font-size:14px;font-weight:bold}
+nav a:hover{color:var(--gold)}
+.menu-btn{display:none;background:none;border:0;color:var(--gold);font-size:27px;cursor:pointer}
+.hero{min-height:570px;display:flex;align-items:center;padding:80px 8%;background:linear-gradient(90deg,#050505ed,#0505059c),url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1600") center/cover}
+.hero-content{max-width:700px}.hero small{color:var(--gold);letter-spacing:4px;font-weight:bold}
+.hero h1{font-size:55px;line-height:1.2;margin:20px 0}.hero h1 span{color:var(--gold)}
+.hero p{color:#ddd;font-size:17px;margin-bottom:30px}
+.btn{display:inline-block;padding:13px 25px;background:var(--gold);color:#111;text-decoration:none;border:0;border-radius:5px;font-weight:bold;cursor:pointer;transition:.3s}
+.btn:hover{background:#fff;transform:translateY(-3px)}.btn:disabled{background:#777;color:#fff;cursor:not-allowed;transform:none}
+section{padding:80px 8%}.heading{text-align:center;margin-bottom:45px}
+.heading h2{font-size:36px;color:var(--gold)}.heading p{color:#aaa;margin-top:10px}
+.university,.about,.contact{background:#191919;text-align:center}
+.university h2{color:var(--gold);font-size:30px;margin-bottom:15px}.university p{color:#ccc;margin:8px}
+.events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.event-card{background:#191919;border:1px solid #514329;border-radius:10px;overflow:hidden;transition:.3s}
+.event-card:hover{transform:translateY(-6px);border-color:var(--gold)}
+.event-card img{width:100%;height:210px;object-fit:cover}
+.event-info{padding:22px}.tag{color:var(--gold);font-size:12px;font-weight:bold;letter-spacing:2px}
+.event-info h3{font-size:21px;margin:10px 0}.event-info p{color:#bbb;font-size:14px;margin:8px 0}
+.seats{background:#29251c;border:1px solid #66532d;border-radius:7px;padding:12px;margin-top:15px}
+.seats p{color:#ddd;margin:5px 0}.seats strong{color:var(--gold);font-size:18px}
+.seat-progress{width:100%;height:7px;background:#444;border-radius:10px;overflow:hidden;margin-top:10px}
+.seat-progress div{height:100%;background:var(--gold);width:100%;transition:width .3s}
+.event-info button{width:100%;margin-top:15px}
+.about-content{max-width:850px;margin:auto}.about-content p{color:#ccc;font-size:16px;margin:12px 0}
+.creator{margin-top:35px;padding:25px;background:#222;border:1px solid #66532d;border-radius:10px}
+.creator h3{color:var(--gold);margin-bottom:12px}
+.register{background:#101010}.form-box{max-width:650px;margin:auto;background:#1c1c1c;padding:35px;border:1px solid #66532d;border-radius:12px}
+.form-box h2{color:var(--gold);text-align:center;margin-bottom:25px}
+.form-group{margin-bottom:18px}.form-group label{display:block;margin-bottom:8px;font-weight:bold}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:13px;background:#292929;color:#fff;border:1px solid #555;border-radius:5px;font-size:15px;outline:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold)}
+.form-group option{background:#292929}.form-box .btn{width:100%;font-size:16px}
+#success{display:none;background:#173c25;color:#a9f0b7;border:1px solid #347d47;padding:17px;margin-top:20px;border-radius:7px;text-align:center}
+.contact p{color:#ccc;margin:12px}.contact strong{color:var(--gold)}
+footer{background:#070707;text-align:center;padding:30px 15px;border-top:1px solid #514329}
+footer h3{color:var(--gold);font-size:24px}footer p{color:#aaa;font-size:13px;margin-top:8px}
+@media(max-width:950px){.events-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){
+header{padding:15px 5%}.menu-btn{display:block}
+nav{display:none;position:absolute;top:65px;left:0;width:100%;background:#151515;flex-direction:column;padding:25px;text-align:center;border-bottom:1px solid var(--gold)}
+nav.active{display:flex}.hero{min-height:450px;padding:55px 7%}.hero h1{font-size:38px}
+section{padding:55px 6%}.heading h2{font-size:29px}.events-grid{grid-template-columns:1fr}.form-box{padding:22px}
 }
 </style>
 </head>
-
 <body>
-
-<!-- NAVIGATION -->
-
 <header>
-
-    <div class="logo">CampusConnect.</div>
-
-    <button class="menu-btn" onclick="toggleMenu()">☰</button>
-
-    <nav id="navbar">
-        <a href="#home" onclick="closeMenu()">Home</a>
-        <a href="#university" onclick="closeMenu()">University</a>
-        <a href="#events" onclick="closeMenu()">Events</a>
-        <a href="#about" onclick="closeMenu()">About</a>
-        <a href="#register" onclick="closeMenu()">Register</a>
-        <a href="#contact" onclick="closeMenu()">Contact</a>
-    </nav>
-
+<div class="logo">CampusConnect.</div>
+<button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+<nav id="navbar">
+<a href="#home" onclick="closeMenu()">Home</a><a href="#university" onclick="closeMenu()">University</a>
+<a href="#events" onclick="closeMenu()">Events</a><a href="#about" onclick="closeMenu()">About</a>
+<a href="#register" onclick="closeMenu()">Register</a><a href="#contact" onclick="closeMenu()">Contact</a>
+</nav>
 </header>
 
-<!-- HOME -->
-
-<div class="hero" id="home">
-
-    <div class="hero-content">
-
-        <small>UNIVERSITY OF SAHIWAL</small>
-
-        <h1>
-            Discover Events.<br>
-            Build <span>Connections.</span>
-        </h1>
-
-        <p>
-            Welcome to CampusConnect, your university event
-            management platform. Discover exciting events,
-            participate in activities and make your campus
-            experience unforgettable.
-        </p>
-
-        <a href="#events" class="btn">Explore Events →</a>
-
-    </div>
-
-</div>
-
-<!-- UNIVERSITY -->
+<div class="hero" id="home"><div class="hero-content">
+<small>UNIVERSITY OF SAHIWAL</small>
+<h1>Discover Events.<br>Build <span>Connections.</span></h1>
+<p>Welcome to CampusConnect, your university event management platform. Discover exciting events, participate in activities and make your campus experience unforgettable.</p>
+<a href="#events" class="btn">Explore Events →</a>
+</div></div>
 
 <section class="university" id="university">
-
-    <div class="section-heading">
-        <h2>Our University</h2>
-        <p>Connecting students through learning and experiences.</p>
-    </div>
-
-    <h2>University of Sahiwal</h2>
-
-    <p>Department of Information Technology</p>
-    <p>Location: Sahiwal, Pakistan</p>
-
+<div class="heading"><h2>Our University</h2><p>Connecting students through learning and experiences.</p></div>
+<h2>University of Sahiwal</h2><p>Department of Information Technology</p><p>Location: Sahiwal, Pakistan</p>
 </section>
-
-<!-- EVENTS -->
 
 <section id="events">
-
-    <div class="section-heading">
-
-        <h2>Upcoming Events</h2>
-
-        <p>
-            Explore university activities and discover
-            opportunities to learn, compete and connect.
-        </p>
-
-    </div>
-
-    <div class="events-grid">
-
-        <!-- EVENT 1 -->
-
-        <div class="event-card">
-
-            <img
-            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900"
-            alt="Technology and coding event">
-
-            <div class="event-info">
-
-                <span class="tag">TECHNOLOGY</span>
-
-                <h3>CodeFest 2027</h3>
-
-                <p>📅 January 15, 2027</p>
-                <p>📍 Computer Science Lab</p>
-
-                <p>
-                    Test your programming skills, solve challenges
-                    and showcase your creativity in coding.
-                </p>
-
-                <button class="btn"
-                onclick="selectEvent('CodeFest 2027')">
-                    Register Now
-                </button>
-
-            </div>
-        </div>
-
-        <!-- EVENT 2 -->
-
-        <div class="event-card">
-
-            <img
-            src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=900"
-            alt="Sports competition">
-
-            <div class="event-info">
-
-                <span class="tag">SPORTS</span>
-
-                <h3>Annual Sports Gala</h3>
-
-                <p>📅 January 25, 2027</p>
-                <p>📍 University Sports Ground</p>
-
-                <p>
-                    Celebrate sportsmanship, teamwork and
-                    athletic talent through exciting competitions.
-                </p>
-
-                <button class="btn"
-                onclick="selectEvent('Annual Sports Gala')">
-                    Register Now
-                </button>
-
-            </div>
-        </div>
-
-        <!-- EVENT 3 -->
-
-        <div class="event-card">
-
-            <img
-            src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=900"
-            alt="Science exhibition">
-
-            <div class="event-info">
-
-                <span class="tag">EDUCATION</span>
-
-                <h3>Science Exhibition</h3>
-
-                <p>📅 February 10, 2027</p>
-                <p>📍 Main University Hall</p>
-
-                <p>
-                    Discover creative projects, innovative ideas
-                    and exciting scientific experiments.
-                </p>
-
-                <button class="btn"
-                onclick="selectEvent('Science Exhibition')">
-                    Register Now
-                </button>
-
-            </div>
-        </div>
-
-        <!-- EVENT 4 -->
-
-        <div class="event-card">
-
-            <img
-            src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=900"
-            alt="Cultural festival">
-
-            <div class="event-info">
-
-                <span class="tag">CULTURE</span>
-
-                <h3>Cultural Festival</h3>
-
-                <p>📅 February 20, 2027</p>
-                <p>📍 University Auditorium</p>
-
-                <p>
-                    Celebrate cultural diversity through art,
-                    traditions, performances and creativity.
-                </p>
-
-                <button class="btn"
-                onclick="selectEvent('Cultural Festival')">
-                    Register Now
-                </button>
-
-            </div>
-        </div>
-
-        <!-- EVENT 5 -->
-
-        <div class="event-card">
-
-            <img
-            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900"
-            alt="Web development workshop">
-
-            <div class="event-info">
-
-                <span class="tag">WORKSHOP</span>
-
-                <h3>Web Development Workshop</h3>
-
-                <p>📅 March 05, 2027</p>
-                <p>📍 IT Department Lab</p>
-
-                <p>
-                    Learn modern web development concepts
-                    and explore practical website building.
-                </p>
-
-                <button class="btn"
-                onclick="selectEvent('Web Development Workshop')">
-                    Register Now
-                </button>
-
-            </div>
-        </div>
-
-        <!-- EVENT 6 -->
-
-        <div class="event-card">
-
-            <img
-            src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=900"
-            alt="Student talent festival">
-
-            <div class="event-info">
-
-                <span class="tag">STUDENT LIFE</span>
-
-                <h3>Student Talent Show</h3>
-
-                <p>📅 March 15, 2027</p>
-                <p>📍 University Auditorium</p>
-
-                <p>
-                    Showcase your talents, creativity and
-                    confidence in front of the campus community.
-                </p>
-
-                <button class="btn"
-                onclick="selectEvent('Student Talent Show')">
-                    Register Now
-                </button>
-
-            </div>
-        </div>
-
-    </div>
-
+<div class="heading"><h2>Upcoming Events</h2><p>Discover events, check their schedules and reserve your seat.</p></div>
+<div class="events-grid">
+<article class="event-card"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900" alt="Coding event"><div class="event-info"><span class="tag">TECHNOLOGY</span><h3>CodeFest 2027</h3><p>📅 Date: January 15, 2027</p><p>🕒 Time: 10:00 AM - 2:00 PM</p><p>📍 Venue: Computer Science Lab</p><p>Test your programming skills and compete with talented students.</p><div class="seats"><p>Total Seats: 100</p><p>Available Seats: <strong id="seats1">100</strong></p><div class="seat-progress"><div id="bar1"></div></div></div><button class="btn register-event" data-event="CodeFest 2027">Register Now</button></div></article>
+<article class="event-card"><img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=900" alt="Sports event"><div class="event-info"><span class="tag">SPORTS</span><h3>Annual Sports Gala</h3><p>📅 Date: January 25, 2027</p><p>🕒 Time: 9:00 AM - 4:00 PM</p><p>📍 Venue: University Sports Ground</p><p>Enjoy sports competitions, teamwork and exciting activities.</p><div class="seats"><p>Total Seats: 150</p><p>Available Seats: <strong id="seats2">150</strong></p><div class="seat-progress"><div id="bar2"></div></div></div><button class="btn register-event" data-event="Annual Sports Gala">Register Now</button></div></article>
+<article class="event-card"><img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=900" alt="Science exhibition"><div class="event-info"><span class="tag">EDUCATION</span><h3>Science Exhibition</h3><p>📅 Date: February 10, 2027</p><p>🕒 Time: 11:00 AM - 3:00 PM</p><p>📍 Venue: Main University Hall</p><p>Explore creative projects and innovative scientific ideas.</p><div class="seats"><p>Total Seats: 80</p><p>Available Seats: <strong id="seats3">80</strong></p><div class="seat-progress"><div id="bar3"></div></div></div><button class="btn register-event" data-event="Science Exhibition">Register Now</button></div></article>
+<article class="event-card"><img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=900" alt="Cultural festival"><div class="event-info"><span class="tag">CULTURE</span><h3>Cultural Festival</h3><p>📅 Date: February 20, 2027</p><p>🕒 Time: 5:00 PM - 9:00 PM</p><p>📍 Venue: University Auditorium</p><p>Celebrate cultural diversity through art, traditions and performances.</p><div class="seats"><p>Total Seats: 200</p><p>Available Seats: <strong id="seats4">200</strong></p><div class="seat-progress"><div id="bar4"></div></div></div><button class="btn register-event" data-event="Cultural Festival">Register Now</button></div></article>
+<article class="event-card"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900" alt="Web development workshop"><div class="event-info"><span class="tag">WORKSHOP</span><h3>Web Development Workshop</h3><p>📅 Date: March 05, 2027</p><p>🕒 Time: 10:00 AM - 1:00 PM</p><p>📍 Venue: IT Department Lab</p><p>Learn modern web development and practical website skills.</p><div class="seats"><p>Total Seats: 50</p><p>Available Seats: <strong id="seats5">50</strong></p><div class="seat-progress"><div id="bar5"></div></div></div><button class="btn register-event" data-event="Web Development Workshop">Register Now</button></div></article>
+<article class="event-card"><img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=900" alt="Student talent show"><div class="event-info"><span class="tag">STUDENT LIFE</span><h3>Student Talent Show</h3><p>📅 Date: March 15, 2027</p><p>🕒 Time: 4:00 PM - 8:00 PM</p><p>📍 Venue: University Auditorium</p><p>Showcase your talent, creativity and confidence.</p><div class="seats"><p>Total Seats: 120</p><p>Available Seats: <strong id="seats6">120</strong></p><div class="seat-progress"><div id="bar6"></div></div></div><button class="btn register-event" data-event="Student Talent Show">Register Now</button></div></article>
+</div></section>
+
+<section class="about" id="about"><div class="about-content">
+<div class="heading"><h2>About CampusConnect</h2><p>Your Campus, Your Community, Your Events.</p></div>
+<p>CampusConnect is a student-focused event management platform designed to help university students discover upcoming events and register for participation easily.</p>
+<p>Our goal is to promote creativity, teamwork, learning and student engagement through exciting campus activities.</p>
+<div class="creator"><h3>Website Developer Information</h3>
+<p><b>Name:</b> Minahil Latif</p><p><b>Roll Number:</b> BSIT-M-25-20</p><p><b>Department:</b> Information Technology</p><p><b>Semester:</b> 3rd Semester</p><p><b>Session:</b> 2025–2029</p><p><b>University:</b> University of Sahiwal</p>
+</div></div></section>
+
+<section class="register" id="register"><div class="form-box">
+<h2>Event Registration</h2>
+<form id="registrationForm">
+<div class="form-group"><label for="name">Full Name</label><input type="text" id="name" placeholder="Enter your full name" required></div>
+<div class="form-group"><label for="email">Email Address</label><input type="email" id="email" placeholder="Enter your email" required></div>
+<div class="form-group"><label for="roll">Roll Number</label><input type="text" id="roll" placeholder="Enter your roll number" required></div>
+<div class="form-group"><label for="department">Department</label><select id="department" required><option value="">Select Department</option><option>Information Technology</option><option>Computer Science</option><option>Software Engineering</option><option>Business Administration</option><option>Other</option></select></div>
+<div class="form-group"><label for="event">Select Event</label><select id="event" required><option value="">Choose an Event</option><option>CodeFest 2027</option><option>Annual Sports Gala</option><option>Science Exhibition</option><option>Cultural Festival</option><option>Web Development Workshop</option><option>Student Talent Show</option></select></div>
+<div class="form-group"><label for="message">Additional Message</label><textarea id="message" rows="3" placeholder="Write your message..."></textarea></div>
+<button type="submit" class="btn">Continue to WhatsApp</button>
+<div id="success" role="status"></div>
+</form></div></section>
+
+<section class="contact" id="contact"><div class="heading"><h2>Contact Us</h2><p>We would love to hear from you.</p></div>
+<p><strong>Email:</strong> latifsharif2010@gmail.com</p><p><strong>Phone:</strong> 03186094587</p><p><strong>Location:</strong> Sahiwal, Pakistan</p><p><strong>University:</strong> University of Sahiwal</p>
 </section>
-
-<!-- ABOUT -->
-
-<section class="about" id="about">
-
-    <div class="about-content">
-
-        <div class="section-heading">
-            <h2>About CampusConnect</h2>
-            <p>Your campus, your community, your events.</p>
-        </div>
-
-        <p>
-            CampusConnect is a student-focused event management
-            website designed to make university activities easier
-            to discover and access.
-        </p>
-
-        <p>
-            Students can explore upcoming events, read event
-            descriptions, check dates and venues, and register
-            for their favourite activities through one platform.
-        </p>
-
-        <p>
-            Our mission is to promote student engagement,
-            creativity, teamwork and learning opportunities.
-        </p>
-
-        <!-- CREATOR INFORMATION -->
-
-        <div class="creator">
-
-            <h3>Website Developer</h3>
-
-            <p><strong>Name:</strong> Minahil Latif</p>
-
-            <p><strong>Roll Number:</strong> BSIT-M-25-20</p>
-
-            <p><strong>Department:</strong> Information Technology</p>
-
-            <p><strong>Semester:</strong> 3rd Semester</p>
-
-            <p><strong>Session:</strong> 2025–2029</p>
-
-            <p><strong>University:</strong> University of Sahiwal</p>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- REGISTRATION -->
-
-<section class="register" id="register">
-
-    <div class="form-box">
-
-        <h2>Event Registration</h2>
-
-        <form id="registrationForm">
-
-            <div class="form-group">
-
-                <label for="name">Full Name</label>
-
-                <input type="text"
-                id="name"
-                placeholder="Enter your full name"
-                required>
-
-            </div>
-
-            <div class="form-group">
-
-                <label for="email">Email Address</label>
-
-                <input type="email"
-                id="email"
-                placeholder="Enter your email"
-                required>
-
-            </div>
-
-            <div class="form-group">
-
-                <label for="roll">Roll Number</label>
-
-                <input type="text"
-                id="roll"
-                placeholder="Enter your roll number"
-                required>
-
-            </div>
-
-            <div class="form-group">
-
-                <label for="department">Department</label>
-
-                <select id="department" required>
-
-                    <option value="">Select Department</option>
-                    <option>Information Technology</option>
-                    <option>Computer Science</option>
-                    <option>Software Engineering</option>
-                    <option>Business Administration</option>
-                    <option>Other</option>
-
-                </select>
-
-            </div>
-
-            <div class="form-group">
-
-                <label for="event">Select Event</label>
-
-                <select id="event" required>
-
-                    <option value="">Choose an Event</option>
-                    <option>CodeFest 2027</option>
-                    <option>Annual Sports Gala</option>
-                    <option>Science Exhibition</option>
-                    <option>Cultural Festival</option>
-                    <option>Web Development Workshop</option>
-                    <option>Student Talent Show</option>
-
-                </select>
-
-            </div>
-
-            <div class="form-group">
-
-                <label for="message">Additional Message (Optional)</label>
-
-                <textarea id="message"
-                rows="3"
-                placeholder="Write your message..."></textarea>
-
-            </div>
-
-            <button type="submit" class="btn">
-                Submit Registration
-            </button>
-
-            <div id="success">
-                Registration submitted successfully!
-                Thank you for joining our event.
-            </div>
-
-        </form>
-
-    </div>
-
-</section>
-
-<!-- CONTACT -->
-
-<section class="contact" id="contact">
-
-    <div class="section-heading">
-
-        <h2>Contact Us</h2>
-
-        <p>Get in touch with CampusConnect.</p>
-
-    </div>
-
-    <p>
-        <strong>Email:</strong>
-        latifsharif2010@gmail.com
-    </p>
-
-    <p>
-        <strong>Phone:</strong>
-        03186094587
-    </p>
-
-    <p>
-        <strong>Location:</strong>
-        Sahiwal, Pakistan
-    </p>
-
-    <p>
-        <strong>University:</strong>
-        University of Sahiwal
-    </p>
-
-</section>
-
-<!-- FOOTER -->
-
-<footer>
-
-    <h3>CampusConnect.</h3>
-
-    <p>
-        Connecting Students Through Events & Experiences.
-    </p>
-
-    <p>
-        University of Sahiwal | Information Technology
-    </p>
-
-    <p>
-        © 2027 CampusConnect. All Rights Reserved.
-    </p>
-
-</footer>
-
-<!-- JAVASCRIPT -->
+<footer><h3>CampusConnect.</h3><p>Connecting Students Through Events & Experiences.</p><p>University of Sahiwal | Information Technology</p><p>© 2027 CampusConnect. All Rights Reserved.</p></footer>
 
 <script>
+function toggleMenu(){document.getElementById("navbar").classList.toggle("active")}
+function closeMenu(){document.getElementById("navbar").classList.remove("active")}
 
-// Mobile Navigation
+const eventSeats={
+"CodeFest 2027":{total:100,available:100,id:"seats1",bar:"bar1"},
+"Annual Sports Gala":{total:150,available:150,id:"seats2",bar:"bar2"},
+"Science Exhibition":{total:80,available:80,id:"seats3",bar:"bar3"},
+"Cultural Festival":{total:200,available:200,id:"seats4",bar:"bar4"},
+"Web Development Workshop":{total:50,available:50,id:"seats5",bar:"bar5"},
+"Student Talent Show":{total:120,available:120,id:"seats6",bar:"bar6"}
+};
 
-function toggleMenu() {
+try{
+const saved=JSON.parse(localStorage.getItem("campusEventSeats")||"null");
+if(saved){Object.keys(eventSeats).forEach(name=>{if(saved[name]&&Number.isInteger(saved[name].available)){eventSeats[name].available=Math.max(0,Math.min(eventSeats[name].total,saved[name].available))}})}
+}catch(error){console.warn("Saved seat data could not be read.")}
 
-    document.getElementById("navbar")
-    .classList.toggle("active");
-
+function updateSeats(){
+Object.keys(eventSeats).forEach(name=>{
+const item=eventSeats[name];
+document.getElementById(item.id).textContent=item.available;
+document.getElementById(item.bar).style.width=(item.available/item.total*100)+"%";
+const button=document.querySelector('.register-event[data-event="'+name+'"]');
+if(button){button.disabled=item.available===0;button.textContent=item.available===0?"Fully Booked":"Register Now"}
+});
 }
+updateSeats();
 
-function closeMenu() {
-
-    document.getElementById("navbar")
-    .classList.remove("active");
-
-}
-
-// Event Selection
-
-function selectEvent(eventName) {
-
-    document.getElementById("event").value = eventName;
-
-    document.getElementById("register")
-    .scrollIntoView({ behavior: "smooth" });
-
-}
-
-// Registration Form
-
-document.getElementById("registrationForm")
-.addEventListener("submit", function(e) {
-
-    e.preventDefault();
-
-    let name = document.getElementById("name").value.trim();
-
-    let email = document.getElementById("email").value.trim();
-
-    let roll = document.getElementById("roll").value.trim();
-
-    let department =
-    document.getElementById("department").value;
-
-    let eventName =
-    document.getElementById("event").value;
-
-    let message =
-    document.getElementById("message").value.trim();
-
-    if (!name || !email || !roll || !department || !eventName) {
-
-        alert("Please fill in all required fields.");
-
-        return;
-
-    }
-
-    let registration = {
-
-        name: name,
-
-        email: email,
-
-        roll: roll,
-
-        department: department,
-
-        event: eventName,
-
-        message: message,
-
-        registrationDate: new Date().toLocaleString()
-
-    };
-
-    let registrations = JSON.parse(
-
-        localStorage.getItem("campusRegistrations") || "[]"
-
-    );
-
-    registrations.push(registration);
-
-    localStorage.setItem(
-
-        "campusRegistrations",
-
-        JSON.stringify(registrations)
-
-    );
-
-    document.getElementById("success").style.display = "block";
-
-    this.reset();
-
-    document.getElementById("success")
-    .scrollIntoView({
-
-        behavior: "smooth",
-
-        block: "nearest"
-
-    });
-
+document.querySelectorAll(".register-event").forEach(button=>{
+button.addEventListener("click",()=>{
+document.getElementById("event").value=button.dataset.event;
+document.getElementById("register").scrollIntoView({behavior:"smooth"});
+});
 });
 
-</script>
+document.getElementById("registrationForm").addEventListener("submit",function(e){
+e.preventDefault();
+const name=document.getElementById("name").value.trim();
+const email=document.getElementById("email").value.trim();
+const roll=document.getElementById("roll").value.trim();
+const department=document.getElementById("department").value;
+const eventName=document.getElementById("event").value;
+const message=document.getElementById("message").value.trim();
+const chosen=eventSeats[eventName];
 
+if(!name||!email||!roll||!department||!chosen){alert("Please complete all required fields.");return}
+if(chosen.available<=0){alert("Sorry, this event is fully booked.");return}
+
+let registrations=[];
+try{registrations=JSON.parse(localStorage.getItem("campusRegistrations")||"[]");if(!Array.isArray(registrations))registrations=[]}catch(error){registrations=[]}
+
+const duplicate=registrations.some(item=>item.roll&&item.event&&item.roll.toLowerCase()===roll.toLowerCase()&&item.event===eventName);
+if(duplicate){alert("This roll number is already registered for this event on this browser.");return}
+
+const registrationDate=new Date().toLocaleString();
+const whatsappMessage=
+"NEW CAMPUSCONNECT REGISTRATION\n\n"+
+"Student Name: "+name+"\n"+
+"Email: "+email+"\n"+
+"Roll Number: "+roll+"\n"+
+"Department: "+department+"\n"+
+"Selected Event: "+eventName+"\n"+
+"Additional Message: "+(message||"None")+"\n"+
+"Registration Date: "+registrationDate;
+
+const whatsappNumber="923186094587";
+const whatsappURL="https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(whatsappMessage);
+
+/* Open WhatsApp from the submit action. Student must press Send. */
+const whatsappTab=window.open(whatsappURL,"_blank");
+if(!whatsappTab){alert("WhatsApp could not open. Allow pop-ups, then submit again.");return}
+
+registrations.push({name,email,roll,department,event:eventName,message,date:registrationDate});
+localStorage.setItem("campusRegistrations",JSON.stringify(registrations));
+
+chosen.available--;
+localStorage.setItem("campusEventSeats",JSON.stringify(eventSeats));
+updateSeats();
+
+const success=document.getElementById("success");
+success.style.display="block";
+success.textContent="WhatsApp opened with your registration details. Press SEND in WhatsApp to send your registration.";
+this.reset();
+});
+</script>
 </body>
 </html>
